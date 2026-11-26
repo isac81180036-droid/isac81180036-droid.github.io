@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.isac81180036.dojosocial",
+        "sha256_cert_fingerprints": ["88:7A:58:82:D0:E6:1F:B5:43:00:84:9C:0E:42:6A:1F:59:0C:01:8E:B4:53:78:B8:A6:E6:20:60:A5:91:7D:B6"]
+      }
+    }]
