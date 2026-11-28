@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/dojo-social/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dojo Fácil · Menos papel, mais tatame.">
-<meta property="og:description" content="Chamada, FO, graduação, mural e financeiro para projetos sociais e academias de jiu-jitsu.">
+<meta property="og:description" content="Chamada, FO, graduação, mural e financeiro para projetos sociais e academias de jiu-jitsu. Grátis para projetos sociais, academias a partir de R$ 29,90/mês.">
 <meta property="og:image" content="https://isac81180036-droid.github.io/img/compartilhar.jpg">
 <meta property="og:url" content="https://isac81180036-droid.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -287,6 +287,45 @@
   @media (max-width: 980px) { .acad { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) { .acad-feats { grid-template-columns: minmax(0, 1fr); } .wa { max-width: 100%; } }
 
+  /* Telas reais e faixas de preço */
+  .acad-phones { position: relative; height: clamp(440px, 46vw, 560px); }
+  .acad-phones .phone { width: clamp(200px, 21vw, 260px); }
+  .ac-back { left: 6%; top: 0; transform: rotate(-6deg); }
+  .ac-front { right: 6%; top: 40px; z-index: 2; }
+  .acad-demo .wa { margin-top: -70px; position: relative; z-index: 3; }
+  .fin-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: clamp(36px, 5vw, 56px); }
+  .fin-tabs > div { background: var(--surface); border-radius: var(--r-md); padding: 16px; display: grid; gap: 6px; align-content: start; }
+  .fin-tabs b { font: 800 18px var(--display); letter-spacing: -.02em; }
+  .fin-tabs span { color: var(--ink-2); font-size: 14.5px; line-height: 1.45; }
+  .tiers-lead { color: var(--inverse-muted); font-size: 16px; }
+  .tiers { display: grid; gap: 2px; }
+  .tier { display: flex; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--inverse-2); }
+  .tier:last-child { border-bottom: 0; }
+  .tb { width: 42px; height: 13px; border-radius: 3px; position: relative; flex: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+  .tb i { position: absolute; right: 5px; top: 0; bottom: 0; width: 11px; background: #0A0A0A; }
+  .tb.preta i { background: #C8102E; }
+  .tn { flex: 1; min-width: 0; }
+  .tn b { display: block; font-size: 16px; }
+  .tn small, .tp small { color: var(--inverse-muted); font-size: 13px; }
+  .tp { text-align: right; white-space: nowrap; }
+  .tp b { font: 800 20px var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .plan-shots { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 48px); align-items: center; margin-top: clamp(36px, 5vw, 56px); background: var(--surface); border-radius: var(--r-xl); padding: clamp(22px, 4vw, 40px); }
+  .plan-shots .phone { position: relative; width: clamp(150px, 16vw, 210px); }
+  .ps-copy { display: grid; gap: 10px; }
+  .ps-copy h3 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.03em; line-height: 1.05; }
+  .ps-copy p { color: var(--ink-2); }
+  @media (max-width: 980px) { .fin-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fin-tabs > div:last-child { grid-column: span 2; } }
+  @media (max-width: 760px) {
+    .acad-phones { height: 430px; }
+    .acad-phones .phone { width: 190px; }
+    .ac-back { left: 0; }
+    .ac-front { right: 0; }
+    .plan-shots { grid-template-columns: 1fr 1fr; }
+    .ps-copy { grid-column: 1 / -1; grid-row: 1; }
+    .plan-shots .phone { width: 100%; max-width: 200px; justify-self: center; }
+  }
+  @media (max-width: 420px) { .fin-tabs { grid-template-columns: minmax(0, 1fr); } .fin-tabs > div:last-child { grid-column: auto; } }
+
   /* Responsivo */
   @media (max-width: 980px) {
     .hero-grid { grid-template-columns: minmax(0, 1fr); }
@@ -465,23 +504,25 @@
           <div><span class="mini-ic"><svg aria-hidden="true"><use href="#i-money"/></svg></span><b>Caixa e resumo do mês</b><p>Entradas, despesas e saldo, com quem está em atraso e os últimos 6 meses lado a lado.</p></div>
         </div>
       </div>
-      <div class="acad-demo" aria-label="Exemplo da tela de Financeiro, com dados fictícios">
-        <div class="fin-card">
-          <div class="fc-head"><b>Financeiro</b><span>Novembro de 2026</span></div>
-          <div class="fc-kpis">
-            <div><small>Recebido no mês</small><b class="pos">R$ 3.240,00</b></div>
-            <div><small>A receber</small><b>R$ 960,00</b></div>
-            <div><small>Em atraso</small><b class="neg">R$ 360,00</b></div>
-            <div><small>Despesas</small><b>R$ 1.150,00</b></div>
-          </div>
-          <span class="fc-label">Em atraso</span>
-          <div class="fc-row"><span class="av">BR</span><span class="grow"><b>Bruno Rocha</b><small>out, nov · desde 10/10</small></span><b class="neg">R$ 240,00</b><span class="fc-btn">Cobrar</span></div>
-          <div class="fc-row"><span class="av">LC</span><span class="grow"><b>Lívia Costa</b><small>nov · desde 10/11</small></span><b class="neg">R$ 120,00</b><span class="fc-btn">Cobrar</span></div>
-          <p class="note">Exemplo com dados fictícios.</p>
+      <div class="acad-demo" aria-label="Telas reais do Financeiro, com dados de exemplo">
+        <div class="acad-phones">
+          <div class="phone ac-back"><img src="img/app-resumo.webp" alt="Resumo do Financeiro: recebido no mês, a receber, em atraso, despesas e saldo"></div>
+          <div class="phone ac-front"><img src="img/app-mensalidades.webp" alt="Mensalidades do mês com status pago, em aberto ou em atraso"></div>
         </div>
-        <div class="wa"><span class="wa-who">Mensagem pronta no WhatsApp</span>Olá, Marta! Aqui é a Academia Exemplo. A mensalidade do Bruno (outubro, novembro), no valor de R$ 240,00, está em aberto desde 10/10/2026. Pix: contato@academiaexemplo.com.br. Qualquer dúvida, é só chamar. Oss!</div>
+        <div class="wa"><span class="wa-who">Mensagem pronta no WhatsApp</span>Olá, Marta! Aqui é a Academia Exemplo. A mensalidade do Bruno (novembro), no valor de R$ 120,00, vence em 10/12/2026. Pix: contato@academiaexemplo.com.br. Oss!</div>
       </div>
     </div>
+    <div class="fin-tabs" aria-label="As abas do Financeiro">
+      <div><b>Resumo</b><span>Recebido, a receber, em atraso, despesas e saldo do mês.</span></div>
+      <div><b>Mensalidades</b><span>Gere o mês, receba e cobre quem está em atraso.</span></div>
+      <div><b>Planos</b><span>Crie os planos e escolha o de cada aluno.</span></div>
+      <div><b>Caixa</b><span>Entradas e despesas, com as mensalidades somadas sozinhas.</span></div>
+      <div><b>Ajustes</b><span>Tipo do projeto, chave Pix e vencimento padrão.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como-funciona"    </div>
   </div>
 </section>
 
@@ -579,18 +620,28 @@
       </div>
       <div class="plan plan-dark">
         <span class="tag">Academia ou projeto com mensalidade</span>
-        <div class="amount amount-sm">Fale com a gente</div>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tudo do plano gratuito</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mensalidades, planos e bolsistas</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cobrança e recibo pelo WhatsApp</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Caixa, despesas e resumo do mês</li>
-        </ul>
-        <p class="plan-mail">E-mail: <b class="mail">isac81180036@gmail.com</b></p>
+        <p class="tiers-lead">O plano acompanha o tamanho da turma. Cresceu, muda de faixa.</p>
+        <div class="tiers" role="table" aria-label="Planos por número de alunos ativos">
+          <div class="tier" role="row"><span class="tb" style="background:#F4F4F5"><i></i></span><span class="tn" role="cell"><b>Faixa Branca</b><small>até 30 alunos</small></span><span class="tp" role="cell"><b>R$ 29,90</b><small>/mês</small></span></div>
+          <div class="tier" role="row"><span class="tb" style="background:#1E40AF"><i></i></span><span class="tn" role="cell"><b>Faixa Azul</b><small>até 60 alunos</small></span><span class="tp" role="cell"><b>R$ 49,90</b><small>/mês</small></span></div>
+          <div class="tier" role="row"><span class="tb" style="background:#6B21A8"><i></i></span><span class="tn" role="cell"><b>Faixa Roxa</b><small>até 120 alunos</small></span><span class="tp" role="cell"><b>R$ 79,90</b><small>/mês</small></span></div>
+          <div class="tier" role="row"><span class="tb" style="background:#7C2D12"><i></i></span><span class="tn" role="cell"><b>Faixa Marrom</b><small>até 250 alunos</small></span><span class="tp" role="cell"><b>R$ 119,90</b><small>/mês</small></span></div>
+          <div class="tier" role="row"><span class="tb preta" style="background:#0A0A0A"><i></i></span><span class="tn" role="cell"><b>Faixa Preta</b><small>alunos ilimitados</small></span><span class="tp" role="cell"><b>R$ 179,90</b><small>/mês</small></span></div>
+        </div>
+        <p class="plan-mail">Tudo do plano gratuito + Financeiro completo. O pagamento online pelo app chega em breve. Até lá, fale com a gente: <b class="mail">isac81180036@gmail.com</b></p>
         <a class="btn btn-lilac" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Criar minha academia<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <p class="price-note">Sem cartão de crédito e sem instalação: abre no navegador do celular ou do computador e pode ficar na tela inicial como um app. A versão para Android chega em breve à Google Play.</p>
+    <div class="plan-shots">
+      <div class="phone"><img src="img/app-plano.webp" alt="Tela de planos do app: o plano indicado já vem marcado pelo número de alunos"></div>
+      <div class="ps-copy">
+        <span class="eyebrow">No app</span>
+        <h3>O app indica o plano certo.</h3>
+        <p>Em Mais › Plano do Dojo Fácil, o Professor vê quantos alunos ativos tem, o plano indicado e quanto ainda cabe na faixa escolhida.</p>
+      </div>
+      <div class="phone"><img src="img/app-cartao.webp" alt="Tela de pagamento com cartão de crédito"></div>
+    </div>
+    <p class="price-note">Sem instalação: abre no navegador do celular ou do computador e pode ficar na tela inicial como um app. A versão para Android chega em breve à Google Play.</p>
   </div>
 </section>
 
@@ -603,7 +654,8 @@
     <div class="faq">
       <details open><summary>Precisa de internet no tatame?</summary><p>Não. O app abre sem internet e guarda a chamada e os FO no aparelho. Quando a conexão volta, tudo é enviado sozinho.</p></details>
       <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Dojo Fácil abre no navegador do celular ou do computador. No celular, você pode colocá-lo na tela inicial e usar como um app. A versão para Android chega em breve à Google Play.</p></details>
-      <details><summary>Quanto custa?</summary><p>Para projetos sociais gratuitos, nada. Para academias e projetos com mensalidade, fale com a gente pelo e-mail do rodapé.</p></details>
+      <details><summary>Quanto custa?</summary><p>Para projetos sociais gratuitos, nada. Para academias e projetos com mensalidade, o valor depende do número de alunos ativos: de R$ 29,90 por mês (até 30 alunos) a R$ 179,90 por mês (alunos ilimitados).</p></details>
+      <details><summary>E se a minha turma crescer?</summary><p>O app mostra quantos alunos ativos você tem e indica a faixa certa. Quando a turma passa do limite, é só mudar de faixa.</p></details>
       <details><summary>Serve para a minha academia?</summary><p>Sim. No cadastro, escolha “Academia”: além de chamada, graduação e mural, você ganha o Financeiro com mensalidades, planos, cobrança pelo WhatsApp e caixa.</p></details>
       <details><summary>O app recebe o dinheiro por mim?</summary><p>Não. O aluno paga direto para você, por Pix ou como preferir, e você marca como recebido no app. O Dojo Fácil não cobra taxa nem passa pelo seu dinheiro.</p></details>
       <details><summary>Como os alunos entram?</summary><p>O aluno cria a própria conta, escolhe o projeto e envia o pedido. O Professor responsável aceita ou recusa pelo app.</p></details>
