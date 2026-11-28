@@ -1,3 +1,637 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dojo Social</title><meta http-equiv="refresh" content="0; url=/dojo-social/"></head>
-<body><p><a href="/dojo-social/">Abrir o Dojo Social</a></p></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D8BAE7">
+<link rel="icon" type="image/png" href="/dojo-social/icon-192.png">
+<link rel="apple-touch-icon" href="/dojo-social/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dojo Fácil · Menos papel, mais tatame.">
+<meta property="og:description" content="Chamada, FO, graduação, mural e financeiro para projetos sociais e academias de jiu-jitsu.">
+<meta property="og:image" content="https://isac81180036-droid.github.io/img/compartilhar.jpg">
+<meta property="og:url" content="https://isac81180036-droid.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>Dojo Fácil</title>
+<meta name="description" content="Chamada em um toque, FO, graduação, mural e financeiro para projetos sociais e academias de jiu-jitsu. Grátis para projetos sociais.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: herói lilás com o app "ao vivo" (celulares + cartões flutuantes), depois faixas creme/superfície alternadas e um fecho em tinta. Identidade do manual da marca Dojo Fácil. */
+  :root {
+    --bg: #F1EDE4; --surface: #FAF8F3; --surface-2: #E7E1D6; --line: #E2DCD1;
+    --ink: #15130F; --ink-2: #3B3731; --muted: #78726A;
+    --lilac: #D8BAE7; --lilac-2: #E5D0EF; --lilac-soft: #EDE1F3; --lilac-ink: #53346A; --on-lilac: #1B1420;
+    --pos: #1F8A45; --pos-soft: #DDF0E2; --abs: #D12F35; --abs-soft: #FADCDD; --neg: #C4461A; --neg-soft: #FBE3D8;
+    --btn: #15130F; --btn-ink: #FFFFFF; --inverse: #15130F; --inverse-2: #24211D; --inverse-fg: #F3F0EB; --inverse-muted: #A09991;
+    --device: #0E0D0B; --shadow: 0 24px 60px rgba(27, 20, 32, .22);
+    --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+    --text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --r-xl: 32px; --r-lg: 24px; --r-md: 18px;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #131210; --surface: #1E1C19; --surface-2: #2C2925; --line: #2B2825;
+    --ink: #F3F0EB; --ink-2: #D5D0C8; --muted: #A09991;
+    --lilac: #C4A2D8; --lilac-2: #D1B5E2; --lilac-soft: #2B2233; --lilac-ink: #E2CCEE; --on-lilac: #1B1420;
+    --pos: #5BD17F; --pos-soft: rgba(91, 209, 127, .14); --abs: #FF7479; --abs-soft: rgba(255, 116, 121, .14); --neg: #FF8A5C; --neg-soft: rgba(255, 138, 92, .14);
+    --btn: #F3F0EB; --btn-ink: #15130F; --inverse: #0B0A09; --inverse-2: #1E1C19; --inverse-fg: #F3F0EB; --inverse-muted: #A09991;
+    --shadow: 0 24px 60px rgba(0, 0, 0, .5); color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #131210; --surface: #1E1C19; --surface-2: #2C2925; --line: #2B2825;
+    --ink: #F3F0EB; --ink-2: #D5D0C8; --muted: #A09991;
+    --lilac: #C4A2D8; --lilac-2: #D1B5E2; --lilac-soft: #2B2233; --lilac-ink: #E2CCEE; --on-lilac: #1B1420;
+    --pos: #5BD17F; --pos-soft: rgba(91, 209, 127, .14); --abs: #FF7479; --abs-soft: rgba(255, 116, 121, .14); --neg: #FF8A5C; --neg-soft: rgba(255, 138, 92, .14);
+    --btn: #F3F0EB; --btn-ink: #15130F; --inverse: #0B0A09; --inverse-2: #1E1C19; --inverse-fg: #F3F0EB; --inverse-muted: #A09991;
+    --shadow: 0 24px 60px rgba(0, 0, 0, .5); color-scheme: dark; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3, .display { font-family: var(--display); font-weight: 800; text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .band { padding-block: clamp(72px, 10vw, 128px); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .h2 { font-size: clamp(36px, 6vw, 64px); line-height: .98; letter-spacing: -.04em; margin-top: 14px; }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--ink-2); max-width: 60ch; margin-top: 18px; }
+  .head { display: grid; gap: 0; margin-bottom: clamp(36px, 5vw, 56px); }
+  .center { text-align: center; justify-items: center; }
+  .center .lead { margin-inline: auto; }
+  .mk { display: block; fill: currentColor; }
+  :focus-visible { outline: 3px solid var(--lilac-ink); outline-offset: 3px; border-radius: 8px; }
+
+  /* Botões */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 58px; padding: 0 26px; border-radius: 999px; font: 700 17px var(--text); text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; white-space: nowrap; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+  .btn-ink { background: var(--btn); color: var(--btn-ink); }
+  .btn-ink:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(21, 19, 15, .25); }
+  .btn-ghost { background: rgba(255, 255, 255, .45); color: var(--on-lilac); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, .7); }
+  .btn-lilac { background: var(--lilac); color: var(--on-lilac); }
+  .btn-lilac:hover { transform: translateY(-2px); }
+
+  /* Herói */
+  .hero { position: relative; overflow: hidden; isolation: isolate; background: var(--lilac); color: var(--on-lilac); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+  .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; background: var(--lilac-2); }
+  .hero::before { width: min(900px, 120vw); aspect-ratio: 1; right: -18%; top: -55%; }
+  .hero::after { width: 620px; height: 420px; left: -220px; bottom: -260px; opacity: .8; }
+  .nav { display: flex; align-items: center; gap: 28px; padding-block: 22px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--on-lilac); font: 800 25px var(--display); letter-spacing: -.045em; }
+  .brand svg { height: 31px; width: 35px; flex: none; }
+  .nav-links { display: flex; gap: 26px; margin-left: auto; font-weight: 600; font-size: 15px; }
+  .nav-links a { text-decoration: none; opacity: .82; }
+  .nav-links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  .nav .btn { height: 46px; padding: 0 20px; font-size: 15px; background: var(--on-lilac); color: #FFFFFF; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; padding-block: clamp(28px, 5vw, 56px) 0; }
+  .pill-top { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .5); border-radius: 999px; padding: 7px 14px 7px 10px; font-weight: 700; font-size: 14px; }
+  .pill-top i { width: 9px; height: 9px; border-radius: 50%; background: var(--pos); box-shadow: 0 0 0 4px rgba(31, 138, 69, .18); }
+  .hero h1 { font-size: clamp(52px, 9.4vw, 112px); line-height: .9; letter-spacing: -.05em; margin-top: 22px; }
+  .hero .sub { font-size: clamp(18px, 2.1vw, 22px); font-weight: 500; max-width: 34ch; margin-top: 22px; opacity: .86; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font-size: 14px; font-weight: 700; padding-bottom: clamp(40px, 6vw, 72px); }
+  .trust span { display: inline-flex; align-items: center; gap: 7px; }
+  .trust svg { width: 18px; height: 18px; fill: currentColor; opacity: .8; }
+
+  .stage { position: relative; height: clamp(520px, 62vw, 680px); align-self: end; }
+  .phone { position: absolute; width: clamp(220px, 24vw, 300px); aspect-ratio: 600 / 1067; max-width: 100%; border-radius: 42px; background: var(--device); padding: 9px; box-shadow: var(--shadow); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 34px; }
+  .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 30%; height: 18px; transform: translateX(-50%); background: var(--device); border-radius: 0 0 12px 12px; z-index: 1; opacity: 0; }
+  .ph-main { left: 50%; bottom: -56px; transform: translateX(-38%); z-index: 2; animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+  .ph-back { left: 50%; bottom: -10px; transform: translateX(-112%) rotate(-7deg); width: clamp(190px, 20vw, 250px); opacity: .97; animation: riseb 1s .1s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes rise { from { transform: translate(-38%, 28px); } to { transform: translateX(-38%); } }
+  @keyframes riseb { from { transform: translate(-112%, 34px) rotate(-7deg); } to { transform: translateX(-112%) rotate(-7deg); } }
+  .float { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; background: var(--surface); color: var(--ink); border-radius: 18px; padding: 12px 14px; box-shadow: 0 14px 34px rgba(27, 20, 32, .18); font-size: 14px; line-height: 1.25; max-width: 250px; animation: bob 6s ease-in-out infinite; }
+  .float b { display: block; font-size: 14.5px; }
+  .float small { color: var(--muted); font-size: 12.5px; }
+  .float .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex: none; font-weight: 800; }
+  .float .ic svg { width: 20px; height: 20px; fill: currentColor; }
+  .f1 { right: 0; top: 16%; }
+  .f1 .ic { background: var(--pos-soft); color: var(--pos); }
+  .f2 { left: 0; top: 40%; animation-delay: -2s; }
+  .f2 .ic { background: var(--lilac-soft); color: var(--lilac-ink); }
+  .f3 { right: 2%; bottom: 18%; animation-delay: -4s; }
+  .f3 .ic { background: var(--ink); color: var(--bg); }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  /* Faixa de fatos */
+  .facts { background: var(--inverse); color: var(--inverse-fg); }
+  .facts .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 34px; }
+  .fact b { display: block; font: 800 clamp(30px, 4vw, 42px) var(--display); letter-spacing: -.04em; line-height: 1; color: var(--lilac); font-variant-numeric: tabular-nums; }
+  .fact span { display: block; margin-top: 8px; font-size: 15px; color: var(--inverse-muted); line-height: 1.4; }
+
+  /* Problema */
+  .pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .pain { background: var(--surface); border-radius: var(--r-lg); padding: 26px; display: grid; gap: 12px; align-content: start; }
+  .pain .was { font-size: 14px; font-weight: 700; color: var(--abs); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .pain h3 { font-size: 23px; letter-spacing: -.025em; line-height: 1.1; }
+  .pain p { color: var(--ink-2); font-size: 16px; }
+
+  /* Recursos (bento) */
+  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+  .tile { background: var(--surface); border-radius: var(--r-xl); padding: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tile h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.03em; line-height: 1.05; }
+  .tile p { color: var(--ink-2); font-size: 16px; max-width: 44ch; }
+  .tag { align-self: flex-start; justify-self: start; width: max-content; max-width: 100%; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 5px 12px; background: var(--lilac-soft); color: var(--lilac-ink); }
+  .t-call { grid-column: span 4; grid-row: span 2; background: var(--lilac); color: var(--on-lilac); padding-right: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 22px; align-items: start; }
+  .t-call p { color: var(--on-lilac); opacity: .85; }
+  .t-call .tag { background: rgba(255, 255, 255, .55); color: var(--on-lilac); }
+  .t-call .shot { margin-top: 8px; margin-bottom: -120px; border-radius: 30px 0 0 0; overflow: hidden; box-shadow: var(--shadow); align-self: stretch; }
+  .t-call .shot img { width: 100%; }
+  .t-fo { grid-column: span 2; }
+  .t-grad { grid-column: span 2; }
+  .t-scale, .t-mural { grid-column: span 3; }
+  .t-scale .shot, .t-mural .shot { margin: 8px -28px -28px; height: 260px; overflow: hidden; border-top: 1px solid var(--line); }
+  .t-scale .shot img, .t-mural .shot img { width: 100%; object-fit: cover; object-position: top; }
+  .t-small { grid-column: span 2; }
+  .fo-demo { display: grid; gap: 8px; margin-top: 6px; }
+  .fo-row { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 14px; padding: 10px 12px; font-size: 14px; }
+  .fo-row .sg { font-weight: 800; border-radius: 9px; padding: 3px 8px; font-size: 13px; }
+  .fo-row .p { background: var(--pos-soft); color: var(--pos); }
+  .fo-row .n { background: var(--neg-soft); color: var(--neg); }
+  .fo-row small { margin-left: auto; color: var(--muted); }
+  .mini-ic { width: 46px; height: 46px; border-radius: 15px; background: var(--lilac); color: var(--on-lilac); display: grid; place-items: center; }
+  .mini-ic svg { width: 24px; height: 24px; fill: currentColor; }
+
+  /* Como funciona */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
+  .step { border-top: 2px solid var(--ink); padding-top: 22px; display: grid; gap: 10px; align-content: start; }
+  .step .n { font: 800 64px var(--display); letter-spacing: -.05em; line-height: .9; color: var(--lilac-ink); }
+  .step h3 { font-size: 26px; letter-spacing: -.03em; }
+  .step p { color: var(--ink-2); }
+
+  /* Graduação */
+  .grad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
+  .grad-card { background: var(--surface); border-radius: var(--r-xl); padding: 26px; box-shadow: var(--shadow); display: grid; gap: 18px; }
+  .who { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .av { width: 52px; height: 52px; border-radius: 32%; background: var(--lilac-soft); color: var(--lilac-ink); display: grid; place-items: center; font-weight: 800; flex: none; }
+  .who b { font-size: 19px; display: block; }
+  .who small { color: var(--muted); font-size: 14px; }
+  .ready { margin-left: auto; background: var(--pos-soft); color: var(--pos); font-weight: 800; font-size: 13px; border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+  .beltbar { height: 26px; border-radius: 6px; background: #EAB308; position: relative; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+  .beltbar::after { content: ""; position: absolute; right: 18px; top: 0; bottom: 0; width: 78px; background: #0A0A0A; border-radius: 2px; }
+  .beltbar i { position: absolute; top: 0; bottom: 0; width: 6px; background: #FFFFFF; z-index: 1; }
+  .crit { display: grid; gap: 14px; }
+  .crit-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 15px; }
+  .crit-row svg { width: 22px; height: 22px; fill: var(--pos); }
+  .crit-row b { font-variant-numeric: tabular-nums; }
+  .crit-row .bar { grid-column: 2 / 4; height: 8px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+  .crit-row .bar i { display: block; height: 100%; background: var(--pos); border-radius: 8px; }
+  .belts-strip { display: flex; gap: 6px; margin-top: 26px; }
+  .belts-strip i { flex: 1; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+  .checklist { display: grid; gap: 12px; margin-top: 26px; padding: 0; list-style: none; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-2); }
+  .checklist svg { width: 22px; height: 22px; fill: var(--lilac-ink); flex: none; margin-top: 2px; }
+  .note { font-size: 13px; color: var(--muted); }
+
+  /* Funções */
+  .roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .role { background: var(--surface); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 12px; align-content: start; }
+  .role:first-child { background: var(--ink); color: var(--bg); }
+  .role:first-child p, .role:first-child li { color: var(--bg); opacity: .85; }
+  .role h3 { font-size: 24px; letter-spacing: -.03em; }
+  .role ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; color: var(--ink-2); }
+  .role li { padding-left: 18px; position: relative; }
+  .role li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); }
+
+  /* Mais recursos */
+  .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+  .more .tile { padding: 24px; }
+  .more .tile h3 { font-size: 22px; }
+
+  /* Segurança */
+  .safe { background: var(--inverse); color: var(--inverse-fg); border-radius: var(--r-xl); padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); }
+  .safe .eyebrow { color: var(--inverse-muted); }
+  .safe .h2 { color: var(--inverse-fg); }
+  .safe .lead { color: var(--inverse-muted); }
+  .safe-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: center; }
+  .safe-item { background: var(--inverse-2); border-radius: var(--r-md); padding: 20px; display: grid; gap: 8px; }
+  .safe-item svg { width: 26px; height: 26px; fill: var(--lilac); }
+  .safe-item b { font-size: 17px; }
+  .safe-item p { font-size: 14.5px; color: var(--inverse-muted); }
+
+  /* Preço */
+  .price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+  .plan { background: var(--lilac); color: var(--on-lilac); border-radius: var(--r-xl); padding: clamp(28px, 4vw, 44px); position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 14px; align-content: start; }
+  .plan::after { content: ""; position: absolute; z-index: -1; width: 380px; height: 380px; border-radius: 50%; background: var(--lilac-2); right: -140px; top: -180px; }
+  .plan .amount { font: 800 clamp(64px, 9vw, 96px) var(--display); letter-spacing: -.05em; line-height: .9; }
+  .plan .amount small { font-size: .3em; letter-spacing: -.01em; font-weight: 700; }
+  .plan ul { margin: 6px 0 10px; padding: 0; list-style: none; display: grid; gap: 10px; font-weight: 600; }
+  .plan li { display: flex; gap: 10px; align-items: flex-start; }
+  .plan li svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+  .plan .btn { justify-self: start; }
+  .price-side { background: var(--surface); border-radius: var(--r-xl); padding: clamp(28px, 4vw, 44px); display: grid; gap: 16px; align-content: center; }
+  .price-side h3 { font-size: 30px; letter-spacing: -.03em; line-height: 1.05; }
+  .price-side p { color: var(--ink-2); }
+
+  /* Perguntas */
+  .faq { display: grid; gap: 12px; max-width: 860px; margin: 0 auto; }
+  .faq details { background: var(--surface); border-radius: var(--r-md); padding: 0 22px; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; font: 800 19px var(--display); letter-spacing: -.02em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font: 600 26px var(--text); color: var(--lilac-ink); transition: transform .2s; flex: none; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding-bottom: 20px; color: var(--ink-2); max-width: 70ch; }
+
+  /* Fecho */
+  .closing { background: var(--inverse); color: var(--inverse-fg); position: relative; overflow: hidden; isolation: isolate; }
+  .closing .wrap { padding-block: clamp(80px, 11vw, 140px); display: grid; justify-items: center; text-align: center; gap: 22px; }
+  .closing .mk { height: 84px; width: 94px; color: var(--lilac); }
+  .closing h2 { font-size: clamp(48px, 9vw, 104px); line-height: .9; letter-spacing: -.05em; }
+  .closing p { color: var(--inverse-muted); font-size: 19px; max-width: 46ch; }
+  .closing::before { content: ""; position: absolute; z-index: -1; width: 720px; height: 720px; border-radius: 50%; background: var(--inverse-2); left: 50%; top: -420px; transform: translateX(-50%); }
+  footer { background: var(--inverse); color: var(--inverse-muted); border-top: 1px solid var(--inverse-2); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); }
+  footer .brand { color: var(--inverse-fg); font-size: 21px; }
+  footer .brand svg { height: 26px; width: 29px; color: var(--lilac); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: auto; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--inverse-fg); }
+  footer .mail { user-select: all; color: var(--inverse-fg); }
+
+
+  /* Academias */
+  .acad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; }
+  .acad-feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; margin-top: 30px; }
+  .acad-feats > div { display: grid; gap: 8px; align-content: start; }
+  .acad-feats b { font-size: 17px; line-height: 1.25; }
+  .acad-feats p { color: var(--ink-2); font-size: 15px; }
+  .acad-demo { position: relative; display: grid; gap: 14px; }
+  .fin-card { background: var(--surface); border-radius: var(--r-xl); padding: 22px; box-shadow: var(--shadow); display: grid; gap: 14px; }
+  .fc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .fc-head b { font: 800 22px var(--display); letter-spacing: -.02em; }
+  .fc-head span { color: var(--muted); font-size: 14px; }
+  .fc-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: 18px; overflow: hidden; }
+  .fc-kpis > div { background: var(--bg); padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+  .fc-kpis small { color: var(--muted); font-size: 13px; }
+  .fc-kpis b { font: 800 clamp(18px, 2.4vw, 24px) var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fin-card .pos { color: var(--pos); }
+  .fin-card .neg { color: var(--abs); }
+  .fc-label { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .fc-row { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .fc-row .av { width: 42px; height: 42px; font-size: 14px; }
+  .fc-row .grow { flex: 1; min-width: 0; }
+  .fc-row .grow b { display: block; }
+  .fc-row small { color: var(--muted); font-size: 13px; }
+  .fc-btn { background: var(--btn); color: var(--btn-ink); border-radius: 12px; padding: 7px 12px; font-weight: 700; font-size: 13px; }
+  .wa { background: var(--pos-soft); color: var(--ink); border-radius: 20px 20px 20px 6px; padding: 14px 16px; font-size: 15px; line-height: 1.5; max-width: 92%; justify-self: end; box-shadow: 0 10px 26px rgba(27, 20, 32, .12); }
+  .wa-who { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--pos); margin-bottom: 6px; }
+  .plan-dark { background: var(--inverse); color: var(--inverse-fg); }
+  .plan-dark::after { background: var(--inverse-2); }
+  .plan-dark .tag { background: var(--inverse-2); color: var(--lilac); }
+  .amount-sm { font-size: clamp(40px, 6vw, 60px) !important; }
+  .plan-mail { color: var(--inverse-muted); font-size: 15px; }
+  .plan-mail .mail { color: var(--inverse-fg); }
+  .price-note { text-align: center; color: var(--muted); font-size: 15px; max-width: 70ch; margin: 22px auto 0; }
+  @media (max-width: 980px) { .acad { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .acad-feats { grid-template-columns: minmax(0, 1fr); } .wa { max-width: 100%; } }
+
+  /* Responsivo */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .stage { height: 520px; }
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .t-call { grid-column: span 2; grid-row: auto; }
+    .t-fo, .t-grad, .t-scale, .t-mural, .t-small { grid-column: span 1; }
+    .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .safe, .grad, .price { grid-template-columns: minmax(0, 1fr); }
+    .facts .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .nav .btn { margin-left: auto; }
+    .pains, .steps, .more { grid-template-columns: minmax(0, 1fr); }
+    .bento { grid-template-columns: minmax(0, 1fr); }
+    .t-call, .t-fo, .t-grad, .t-scale, .t-mural, .t-small { grid-column: auto; }
+    .t-call { grid-template-columns: minmax(0, 1fr); padding-right: 28px; }
+    .t-call .shot { margin: 8px -28px -28px 0; border-radius: 26px 0 0 0; max-height: 380px; }
+    .safe-list { grid-template-columns: minmax(0, 1fr); }
+    .roles { grid-template-columns: minmax(0, 1fr); }
+    .stage { height: 400px; }
+    .f2 { top: 46%; }
+    .f1 { top: 0; }
+    .ph-main { bottom: -70px; }
+    .ph-back { bottom: -30px; }
+  }
+  @media (max-width: 420px) {
+    .float { max-width: 210px; padding: 10px 12px; }
+    .btn { height: 54px; padding: 0 20px; }
+    .ctas .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="4 13 92 82"><path d="M26 34C37 31 44 24 50 15c6 9 13 16 24 19v8C63 40 56 34 50 28c-6 6-13 12-24 14z"/><rect x="38" y="38" width="24" height="12"/><path d="M6 62C27 58 40 48 50 38c10 10 23 20 44 24v10C73 69 60 61 50 52 40 61 27 69 6 72z"/><rect x="24" y="68" width="11" height="22" rx="2"/><rect x="65" y="68" width="11" height="22" rx="2"/><rect x="14" y="86" width="72" height="7" rx="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm-8 7H6V9h6v2zm6 4H6v-2h12v2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><path d="M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-6v11c0 1.1-.9 2-2 2H4v-2h17V7h2z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#topo" aria-label="Dojo Fácil, início"><svg aria-hidden="true"><use href="#mk"/></svg>dojo fácil</a>
+      <div class="nav-links"><a href="#recursos">Recursos</a><a href="#academias">Academias</a><a href="#como-funciona">Como funciona</a><a href="#graduacao">Graduação</a><a href="#preco">Preço</a><a href="#perguntas">Perguntas</a></div>
+      <a class="btn" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Entrar no app</a>
+    </nav>
+    <div class="hero-grid" id="topo">
+      <div>
+        <span class="pill-top"><i></i>Para projetos sociais e academias de jiu-jitsu</span>
+        <h1>Menos papel, mais tatame.</h1>
+        <p class="sub">Chamada em um toque, Fato Observado, graduação, mural da turma e, para academias, mensalidades e caixa. Tudo num app que professor, aluno e família entendem de primeira.</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Criar meu projeto grátis<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <div class="trust">
+          <span><svg aria-hidden="true"><use href="#i-wifi"/></svg>Funciona sem internet</span>
+          <span><svg aria-hidden="true"><use href="#i-lock"/></svg>Dados protegidos por senha</span>
+          <span><svg aria-hidden="true"><use href="#i-phone"/></svg>Celular e computador</span>
+        </div>
+      </div>
+      <div class="stage" aria-label="Telas do app Dojo Fácil">
+        <div class="phone ph-back"><img src="img/tela-4.webp" alt="Tela de graduação do app, com alunos elegíveis e o botão Graduar"></div>
+        <div class="phone ph-main"><img src="img/tela-2.webp" alt="Tela de chamada do app, com alunos marcados como presentes e ausentes"></div>
+        <div class="float f1"><span class="ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Chamada salva</b><small>12 presentes hoje</small></span></div>
+        <div class="float f2"><span class="ic"><svg aria-hidden="true"><use href="#i-up"/></svg></span><span><b>FO+ · Elogio</b><small>Ajudou colega novo</small></span></div>
+        <div class="float f3"><span class="ic"><svg aria-hidden="true" style="width:22px;height:22px"><use href="#mk"/></svg></span><span><b>Bia está pronta</b><small>Faixa amarela · 3º grau</small></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="facts" aria-label="O Dojo Fácil em números">
+  <div class="wrap">
+    <div class="fact"><b>1 toque</b><span>para marcar presença ou falta de cada aluno</span></div>
+    <div class="fact"><b>4 funções</b><span>Professor, Instrutor, Monitor e Aluno, cada um com suas permissões</span></div>
+    <div class="fact"><b>75%</b><span>de presença em 90 dias: o critério que o painel de graduação confere</span></div>
+    <div class="fact"><b>60 s</b><span>de vídeo do treino por post no mural da turma</span></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-problema">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">O dia a dia de hoje</span>
+      <h2 class="h2" id="t-problema">O caderno de chamada não conta a história do aluno.</h2>
+      <p class="lead">Projeto social e academia vivem de dedicação, e a papelada rouba tempo do tatame. O Dojo Fácil junta tudo num lugar só.</p>
+    </div>
+    <div class="pains">
+      <article class="pain"><span class="was">Lista no papel que se perde</span><h3>A chamada fica salva e vira histórico.</h3><p>Cada presença conta para a porcentagem do aluno nos últimos 90 dias. Sem planilha, sem caderno molhado no fim do treino.</p></article>
+      <article class="pain"><span class="was">Graduação no “achismo”</span><h3>Critério claro para cada grau.</h3><p>Presença, comportamento e tempo de faixa aparecem lado a lado. O Professor decide com dados e o aluno entende por quê.</p></article>
+      <article class="pain"><span class="was">Família sem notícia</span><h3>O responsável acompanha de perto.</h3><p>Próximas aulas, Fatos Observados e o progresso até a próxima graduação ficam no celular do aluno.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="recursos" aria-labelledby="t-recursos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Recursos</span>
+      <h2 class="h2" id="t-recursos">Tudo o que o tatame precisa, no bolso.</h2>
+    </div>
+    <div class="bento">
+      <article class="tile t-call">
+        <div style="display:grid;gap:10px;align-content:start">
+          <span class="tag">Chamada</span>
+          <h3>Presente ou ausente em um toque.</h3>
+          <p>Marque quem chegou e feche a aula com “Restantes presentes”. A presença de cada aluno nos últimos 90 dias aparece ao lado do nome, em verde, amarelo ou vermelho.</p>
+        </div>
+        <div class="shot"><img src="img/tela-2.webp" alt="Chamada do app com botões P e A para cada aluno"></div>
+      </article>
+      <article class="tile t-fo">
+        <span class="tag">Fato Observado</span>
+        <h3>FO+ e FO− direto da chamada.</h3>
+        <p>Elogio, disciplina, técnica, atraso: registre o que aconteceu em até 80 caracteres.</p>
+        <div class="fo-demo" aria-label="Exemplos de FO">
+          <div class="fo-row"><span class="sg p">FO+</span>Ajudou colega novo<small>Elogio</small></div>
+          <div class="fo-row"><span class="sg n">FO−</span>Chegou 20 min atrasado<small>Atraso</small></div>
+        </div>
+      </article>
+      <article class="tile t-grad">
+        <span class="tag">Graduação</span>
+        <h3>Quem está pronto, num painel.</h3>
+        <p>Elegíveis, quase lá e em progresso. Só o Professor confirma o novo grau ou a nova faixa.</p>
+      </article>
+      <article class="tile t-scale">
+        <span class="tag">Grade e escala</span>
+        <h3>A semana montada e a escala publicada.</h3>
+        <p>A equipe diz “Posso dar” ou “Não posso” e o Professor escala quem vai dar cada aula.</p>
+        <div class="shot"><img src="img/tela-6.webp" alt="Agenda da semana com as aulas e os instrutores escalados"></div>
+      </article>
+      <article class="tile t-mural">
+        <span class="tag">Mural do tatame</span>
+        <h3>Fotos e vídeos do treino para a turma.</h3>
+        <p>A equipe posta, marca os alunos que estavam lá e a família acompanha. Cada projeto vê só o próprio mural.</p>
+        <div class="shot"><img src="img/tela-3.webp" alt="Mural com publicações e vídeos do treino"></div>
+      </article>
+    </div>
+    <div class="more">
+      <article class="tile"><span class="mini-ic"><svg aria-hidden="true"><use href="#i-school"/></svg></span><h3>Estudos</h3><p>A história do jiu-jitsu em vídeos rápidos, quanto vale cada posição, as federações e um quiz.</p></article>
+      <article class="tile"><span class="mini-ic"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><h3>Campeonatos</h3><p>Resultados e medalhas de cada aluno guardados na ficha, para o projeto mostrar o que conquistou.</p></article>
+      <article class="tile"><span class="mini-ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span><h3>Ficha do aluno</h3><p>Faixa, graus, presença, FO, responsável, situação escolar e social, tudo numa tela.</p></article>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="academias" aria-labelledby="t-acad" style="padding-top:0">
+  <div class="wrap">
+    <div class="acad">
+      <div class="acad-copy">
+        <span class="eyebrow">Para academias</span>
+        <h2 class="h2" id="t-acad">Do tatame ao caixa, no mesmo app.</h2>
+        <p class="lead">Escolha “Academia” no cadastro e ganhe o Financeiro. Só o dono vê: instrutores e monitores não têm acesso.</p>
+        <div class="acad-feats">
+          <div><span class="mini-ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span><b>Mensalidades do mês em um toque</b><p>Gere as cobranças de todos os alunos e marque quem pagou: Pix, dinheiro, cartão ou transferência.</p></div>
+          <div><span class="mini-ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>Cobrança pronta no WhatsApp</b><p>A mensagem vai com o valor, o vencimento e a sua chave Pix. Depois do pagamento, mande o recibo.</p></div>
+          <div><span class="mini-ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span><b>Planos do seu jeito</b><p>Mensal, trimestral, semestral ou anual. Desconto por aluno, dia de vencimento e bolsistas.</p></div>
+          <div><span class="mini-ic"><svg aria-hidden="true"><use href="#i-money"/></svg></span><b>Caixa e resumo do mês</b><p>Entradas, despesas e saldo, com quem está em atraso e os últimos 6 meses lado a lado.</p></div>
+        </div>
+      </div>
+      <div class="acad-demo" aria-label="Exemplo da tela de Financeiro, com dados fictícios">
+        <div class="fin-card">
+          <div class="fc-head"><b>Financeiro</b><span>Novembro de 2026</span></div>
+          <div class="fc-kpis">
+            <div><small>Recebido no mês</small><b class="pos">R$ 3.240,00</b></div>
+            <div><small>A receber</small><b>R$ 960,00</b></div>
+            <div><small>Em atraso</small><b class="neg">R$ 360,00</b></div>
+            <div><small>Despesas</small><b>R$ 1.150,00</b></div>
+          </div>
+          <span class="fc-label">Em atraso</span>
+          <div class="fc-row"><span class="av">BR</span><span class="grow"><b>Bruno Rocha</b><small>out, nov · desde 10/10</small></span><b class="neg">R$ 240,00</b><span class="fc-btn">Cobrar</span></div>
+          <div class="fc-row"><span class="av">LC</span><span class="grow"><b>Lívia Costa</b><small>nov · desde 10/11</small></span><b class="neg">R$ 120,00</b><span class="fc-btn">Cobrar</span></div>
+          <p class="note">Exemplo com dados fictícios.</p>
+        </div>
+        <div class="wa"><span class="wa-who">Mensagem pronta no WhatsApp</span>Olá, Marta! Aqui é a Academia Exemplo. A mensalidade do Bruno (outubro, novembro), no valor de R$ 240,00, está em aberto desde 10/10/2026. Pix: contato@academiaexemplo.com.br. Qualquer dúvida, é só chamar. Oss!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como-funciona" aria-labelledby="t-como" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Como funciona</span>
+      <h2 class="h2" id="t-como">Do cadastro à primeira chamada no mesmo dia.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Crie o projeto ou a academia</h3><p>O Professor responsável cria a conta e escolhe o tipo: projeto social gratuito, projeto com mensalidade ou academia. Depois cadastra instrutores e monitores.</p></div>
+      <div class="step"><span class="n">2</span><h3>Traga a turma</h3><p>Cada aluno cria a própria conta e pede para entrar no projeto. O Professor aceita com um toque.</p></div>
+      <div class="step"><span class="n">3</span><h3>Pise no tatame</h3><p>Monte a grade da semana, faça a chamada e registre os FO. O resto o app organiza sozinho.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="graduacao" aria-labelledby="t-grad">
+  <div class="wrap grad">
+    <div>
+      <span class="eyebrow">Graduação</span>
+      <h2 class="h2" id="t-grad">Graduação justa, com critério que todo mundo vê.</h2>
+      <p class="lead">O painel cruza três coisas: presença, comportamento e tempo de faixa. Quando o aluno cumpre tudo, ele aparece como elegível e o Professor decide.</p>
+      <ul class="checklist">
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b style="color:var(--ink)">Presença de 75% ou mais</b> nos últimos 90 dias.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b style="color:var(--ink)">Saldo de FO positivo</b> desde a última graduação.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b style="color:var(--ink)">Tempo mínimo de faixa</b>, com regras próprias para adulto e infantil.</span></li>
+      </ul>
+      <div class="belts-strip" aria-hidden="true"><i style="background:#F4F4F5"></i><i style="background:#1E40AF"></i><i style="background:#6B21A8"></i><i style="background:#7C2D12"></i><i style="background:#0A0A0A"></i></div>
+    </div>
+    <div class="grad-card" aria-label="Exemplo de aluno pronto para graduar">
+      <div class="who"><span class="av">BI</span><span><b>Bia</b><small>Infantil · faixa amarela, 2º grau</small></span><span class="ready">Pronta para o 3º grau</span></div>
+      <div class="beltbar" aria-hidden="true"><i style="right:62px"></i><i style="right:76px"></i></div>
+      <div class="crit">
+        <div class="crit-row"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Presença em 90 dias</span><b>94%</b><span class="bar"><i style="width:94%"></i></span></div>
+        <div class="crit-row"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Saldo de FO</span><b>+3</b><span class="bar"><i style="width:100%"></i></span></div>
+        <div class="crit-row"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Tempo na faixa</span><b>3,6 / 3 meses</b><span class="bar"><i style="width:100%"></i></span></div>
+      </div>
+      <p class="note">Exemplo com dados fictícios.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="para-quem" aria-labelledby="t-quem" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Para quem</span>
+      <h2 class="h2" id="t-quem">Cada um vê o que precisa.</h2>
+      <p class="lead">Funções claras, como num bom projeto: quem ensina, quem ajuda e quem treina.</p>
+    </div>
+    <div class="roles">
+      <article class="role"><h3>Professor</h3><ul><li>Aceita os alunos e cadastra a equipe</li><li>Monta a grade e publica a escala</li><li>Aprova graduações</li><li>Controla mensalidades e caixa (academias)</li></ul></article>
+      <article class="role"><h3>Instrutor</h3><ul><li>Faz a chamada</li><li>Registra FO+ e FO−</li><li>Acompanha o painel de graduação</li><li>Se escala para dar aula</li></ul></article>
+      <article class="role"><h3>Monitor</h3><ul><li>Ajuda no tatame</li><li>Se oferece para as aulas da escala</li><li>Posta fotos e vídeos no mural</li></ul></article>
+      <article class="role"><h3>Aluno e família</h3><ul><li>Vê as próximas aulas</li><li>Acompanha os próprios FO</li><li>Vê quanto falta para o próximo grau</li><li>Confere a mensalidade e a chave Pix</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="seguranca" aria-labelledby="t-seg" style="padding-top:0">
+  <div class="wrap">
+    <div class="safe">
+      <div>
+        <span class="eyebrow">Segurança</span>
+        <h2 class="h2" id="t-seg">Dados de criança tratados com cuidado.</h2>
+        <p class="lead">Projeto social e academia cuidam de menores. Por isso cada pessoa entra com a própria senha e só vê o que a função dela permite. O financeiro fica só com o dono.</p>
+      </div>
+      <div class="safe-list">
+        <div class="safe-item"><svg aria-hidden="true"><use href="#i-lock"/></svg><b>Login com senha</b><p>Cada pessoa tem a própria conta, com e-mail e senha.</p></div>
+        <div class="safe-item"><svg aria-hidden="true"><use href="#i-eye"/></svg><b>Aluno vê só o dele</b><p>Ninguém da turma vê a ficha, os FO ou os dados de outro aluno.</p></div>
+        <div class="safe-item"><svg aria-hidden="true"><use href="#i-wifi"/></svg><b>Conexão protegida</b><p>Os dados viajam criptografados entre o celular e o servidor.</p></div>
+        <div class="safe-item"><svg aria-hidden="true"><use href="#i-del"/></svg><b>Excluir quando quiser</b><p>O aluno apaga a própria conta pelo app, a qualquer momento.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="preco" aria-labelledby="t-preco" style="padding-top:0">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow">Preço</span>
+      <h2 class="h2" id="t-preco">Um jeito para cada tatame.</h2>
+    </div>
+    <div class="price">
+      <div class="plan">
+        <span class="tag" style="background:rgba(255,255,255,.55);color:var(--on-lilac)">Projeto social gratuito</span>
+        <div class="amount">R$ 0<small> /mês</small></div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Chamada, FO, grade, escala e graduação</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Professor, instrutores, monitores e alunos</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mural com fotos e vídeos do treino</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Estudos e campeonatos</li>
+        </ul>
+        <a class="btn btn-ink" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Criar meu projeto grátis<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="plan plan-dark">
+        <span class="tag">Academia ou projeto com mensalidade</span>
+        <div class="amount amount-sm">Fale com a gente</div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tudo do plano gratuito</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mensalidades, planos e bolsistas</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cobrança e recibo pelo WhatsApp</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Caixa, despesas e resumo do mês</li>
+        </ul>
+        <p class="plan-mail">E-mail: <b class="mail">isac81180036@gmail.com</b></p>
+        <a class="btn btn-lilac" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Criar minha academia<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="price-note">Sem cartão de crédito e sem instalação: abre no navegador do celular ou do computador e pode ficar na tela inicial como um app. A versão para Android chega em breve à Google Play.</p>
+  </div>
+</section>
+
+<section class="band" id="perguntas" aria-labelledby="t-faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow">Perguntas</span>
+      <h2 class="h2" id="t-faq">Dúvidas comuns.</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Precisa de internet no tatame?</summary><p>Não. O app abre sem internet e guarda a chamada e os FO no aparelho. Quando a conexão volta, tudo é enviado sozinho.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Dojo Fácil abre no navegador do celular ou do computador. No celular, você pode colocá-lo na tela inicial e usar como um app. A versão para Android chega em breve à Google Play.</p></details>
+      <details><summary>Quanto custa?</summary><p>Para projetos sociais gratuitos, nada. Para academias e projetos com mensalidade, fale com a gente pelo e-mail do rodapé.</p></details>
+      <details><summary>Serve para a minha academia?</summary><p>Sim. No cadastro, escolha “Academia”: além de chamada, graduação e mural, você ganha o Financeiro com mensalidades, planos, cobrança pelo WhatsApp e caixa.</p></details>
+      <details><summary>O app recebe o dinheiro por mim?</summary><p>Não. O aluno paga direto para você, por Pix ou como preferir, e você marca como recebido no app. O Dojo Fácil não cobra taxa nem passa pelo seu dinheiro.</p></details>
+      <details><summary>Como os alunos entram?</summary><p>O aluno cria a própria conta, escolhe o projeto e envia o pedido. O Professor responsável aceita ou recusa pelo app.</p></details>
+      <details><summary>Os dados dos alunos ficam seguros?</summary><p>Cada pessoa entra com a própria senha e só vê o que a função dela permite: o aluno vê apenas os próprios dados. A conexão é criptografada e a conta pode ser excluída pelo próprio app. A política de privacidade está publicada no site.</p></details>
+      <details><summary>Serve para outras artes marciais?</summary><p>Hoje o Dojo Fácil foi pensado para o jiu-jitsu: faixas, graus, regras de graduação e o conteúdo da aba Estudos seguem esse esporte.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="t-fim">
+  <div class="wrap">
+    <svg class="mk" aria-hidden="true"><use href="#mk"/></svg>
+    <h2 id="t-fim">Oss! Seu tatame merece.</h2>
+    <p>Crie o projeto hoje e faça a próxima chamada no celular.</p>
+    <a class="btn btn-lilac" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Criar meu projeto grátis<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg aria-hidden="true"><use href="#mk"/></svg>dojo fácil</span>
+    <span>Contato: <span class="mail">isac81180036@gmail.com</span></span>
+    <nav aria-label="Rodapé">
+      <a href="https://isac81180036-droid.github.io/dojo-social/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>
+      <a href="https://isac81180036-droid.github.io/dojo-social/excluir-conta.html" target="_blank" rel="noopener">Excluir conta</a>
+      <a href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Entrar no app</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
