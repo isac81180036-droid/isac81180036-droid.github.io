@@ -326,6 +326,34 @@
   }
   @media (max-width: 420px) { .fin-tabs { grid-template-columns: minmax(0, 1fr); } .fin-tabs > div:last-child { grid-column: auto; } }
 
+  /* Formulário de contato (captura) */
+  .lead-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; background: var(--lilac); color: var(--on-lilac); border-radius: var(--r-xl); padding: clamp(24px, 5vw, 56px); position: relative; overflow: hidden; isolation: isolate; }
+  .lead-box::before { content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; border-radius: 50%; background: var(--lilac-2); left: -200px; top: -260px; }
+  .lead-box .eyebrow { color: var(--on-lilac); opacity: .7; }
+  .lead-box .lead { color: var(--on-lilac); opacity: .85; }
+  .lead-box .checklist li { color: var(--on-lilac); }
+  .lead-box .checklist svg { fill: var(--on-lilac); }
+  .lead-card { background: var(--surface); color: var(--ink); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 30px); box-shadow: var(--shadow); }
+  #leadForm { display: grid; gap: 14px; }
+  .lf { display: grid; gap: 6px; }
+  .lf label { font-weight: 700; font-size: 15px; color: var(--ink-2); }
+  .lf input { height: 54px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); padding: 0 16px; font: 500 17px var(--text); width: 100%; }
+  .lf input:focus { outline: none; border-color: var(--ink); }
+  .lf input[aria-invalid="true"] { border-color: var(--abs); }
+  .lf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lf-hint { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .lf-hint b { color: var(--ink); }
+  .lf-err { background: var(--abs-soft); color: var(--abs); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+  .lf-send { width: 100%; }
+  .lf-send[disabled] { opacity: .6; cursor: wait; }
+  .lf-legal { font-size: 12.5px; color: var(--muted); line-height: 1.45; text-align: center; }
+  .lf-ok { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 12px 0; }
+  .lf-ok-ic { width: 64px; height: 64px; border-radius: 50%; background: var(--pos-soft); color: var(--pos); display: grid; place-items: center; }
+  .lf-ok-ic svg { width: 34px; height: 34px; fill: currentColor; }
+  .lf-ok h3 { font-size: 28px; letter-spacing: -.03em; }
+  .lf-ok p { color: var(--ink-2); max-width: 36ch; }
+  @media (max-width: 980px) { .lead-box { grid-template-columns: minmax(0, 1fr); } }
+
   /* Responsivo */
   @media (max-width: 980px) {
     .hero-grid { grid-template-columns: minmax(0, 1fr); }
@@ -386,7 +414,7 @@
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
       <a class="brand" href="#topo" aria-label="Dojo Fácil, início"><svg aria-hidden="true"><use href="#mk"/></svg>dojo fácil</a>
-      <div class="nav-links"><a href="#recursos">Recursos</a><a href="#academias">Academias</a><a href="#como-funciona">Como funciona</a><a href="#graduacao">Graduação</a><a href="#preco">Preço</a><a href="#perguntas">Perguntas</a></div>
+      <div class="nav-links"><a href="#recursos">Recursos</a><a href="#academias">Academias</a><a href="#como-funciona">Como funciona</a><a href="#graduacao">Graduação</a><a href="#preco">Preço</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a></div>
       <a class="btn" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Entrar no app</a>
     </nav>
     <div class="hero-grid" id="topo">
@@ -396,7 +424,7 @@
         <p class="sub">Chamada em um toque, Fato Observado, graduação, mural da turma e, para academias, mensalidades e caixa. Tudo num app que professor, aluno e família entendem de primeira.</p>
         <div class="ctas">
           <a class="btn btn-ink" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Criar meu projeto grátis<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+          <a class="btn btn-ghost" href="#contato">Quero uma demonstração</a>
         </div>
         <div class="trust">
           <span><svg aria-hidden="true"><use href="#i-wifi"/></svg>Funciona sem internet</span>
@@ -628,7 +656,7 @@
           <div class="tier" role="row"><span class="tb" style="background:#7C2D12"><i></i></span><span class="tn" role="cell"><b>Faixa Marrom</b><small>até 250 alunos</small></span><span class="tp" role="cell"><b>R$ 119,90</b><small>/mês</small></span></div>
           <div class="tier" role="row"><span class="tb preta" style="background:#0A0A0A"><i></i></span><span class="tn" role="cell"><b>Faixa Preta</b><small>alunos ilimitados</small></span><span class="tp" role="cell"><b>R$ 179,90</b><small>/mês</small></span></div>
         </div>
-        <p class="plan-mail">Tudo do plano gratuito + Financeiro completo. O pagamento online pelo app chega em breve. Até lá, fale com a gente: <b class="mail">isac81180036@gmail.com</b></p>
+        <p class="plan-mail">Tudo do plano gratuito + Financeiro completo. O pagamento online pelo app chega em breve. Até lá, <a href="#contato" style="color:var(--lilac)">deixe seu contato</a> que a gente chama você no WhatsApp.</p>
         <a class="btn btn-lilac" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Criar minha academia<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -642,6 +670,41 @@
       <div class="phone"><img src="img/app-cartao.webp" alt="Tela de pagamento com cartão de crédito"></div>
     </div>
     <p class="price-note">Sem instalação: abre no navegador do celular ou do computador e pode ficar na tela inicial como um app. A versão para Android chega em breve à Google Play.</p>
+  </div>
+</section>
+
+<section class="band" id="contato" aria-labelledby="t-contato" style="padding-top:0">
+  <div class="wrap">
+    <div class="lead-box">
+      <div class="lead-copy">
+        <span class="eyebrow">Fale com a gente</span>
+        <h2 class="h2" id="t-contato">Quer ver o Dojo Fácil no seu tatame?</h2>
+        <p class="lead">Deixe seu contato. A gente chama você no WhatsApp, mostra o app funcionando e ajuda a montar o seu projeto ou a sua academia.</p>
+        <ul class="checklist">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Demonstração pelo WhatsApp, sem compromisso.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Ajuda para cadastrar a turma e a equipe.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Indicação do plano certo para o tamanho da sua turma.</span></li>
+        </ul>
+      </div>
+      <div class="lead-card">
+        <form id="leadForm" novalidate>
+          <div class="lf"><label for="lf_nome">Nome completo</label><input id="lf_nome" name="nome" autocomplete="name" placeholder="Seu nome e sobrenome" maxlength="80" required></div>
+          <div class="lf"><label for="lf_whats">WhatsApp com DDD</label><input id="lf_whats" name="whats" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(96) 99999-9999" maxlength="16" required></div>
+          <div class="lf"><label for="lf_alunos">Quantos alunos você tem?</label><input id="lf_alunos" name="alunos" inputmode="numeric" placeholder="Ex.: 40" maxlength="4" required></div>
+          <div class="lf-hp" aria-hidden="true"><label for="lf_site">Não preencha</label><input id="lf_site" name="site" tabindex="-1" autocomplete="off"></div>
+          <p class="lf-hint" id="lf_hint" aria-live="polite">Projeto social gratuito não paga. Para academias, indicamos o plano pelo número de alunos.</p>
+          <p class="lf-err" id="lf_err" role="alert" hidden></p>
+          <button class="btn btn-ink lf-send" type="submit">Quero uma demonstração<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="lf-legal">Ao enviar, você aceita receber uma mensagem nossa no WhatsApp. Seus dados servem só para esse contato. Veja a <a href="https://isac81180036-droid.github.io/dojo-social/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+        </form>
+        <div class="lf-ok" id="lf_ok" hidden>
+          <span class="lf-ok-ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h3>Recebemos, <span id="lf_okname"></span>!</h3>
+          <p>Vamos chamar você no WhatsApp <b id="lf_okphone"></b> para mostrar o Dojo Fácil. Oss!</p>
+          <a class="btn btn-lilac" href="https://isac81180036-droid.github.io/dojo-social/" target="_blank" rel="noopener">Enquanto isso, conheça o app<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -684,6 +747,49 @@
     </nav>
   </div>
 </footer>
+
+<script>
+/* Formulário de contato: envia para o Supabase (função lead_submit, que só grava). */
+(function () {
+  const ENDPOINT = "https://phpxdvphacfrkclqyazj.supabase.co/rest/v1/rpc/lead_submit";
+  const KEY = "sb_publishable_97DblFFMvEUrTruWpBT3PQ_4_BiWKnf";
+  const PLANS = [[30, "Faixa Branca", "R$ 29,90"], [60, "Faixa Azul", "R$ 49,90"], [120, "Faixa Roxa", "R$ 79,90"], [250, "Faixa Marrom", "R$ 119,90"], [Infinity, "Faixa Preta", "R$ 179,90"]];
+  const form = document.getElementById("leadForm");
+  if (!form) return;
+  const $ = (id) => document.getElementById(id);
+  const nome = $("lf_nome"), whats = $("lf_whats"), alunos = $("lf_alunos"), hint = $("lf_hint"), err = $("lf_err"), send = form.querySelector(".lf-send");
+  const opened = Date.now();
+  const digits = (v) => String(v || "").replace(/\D/g, "");
+  const maskPhone = (v) => { let d = digits(v); if (d.startsWith("55") && d.length > 11) d = d.slice(2); d = d.slice(0, 11); if (d.length <= 2) return d ? "(" + d : ""; if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2); if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6); return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7); };
+  const showErr = (msg, el) => { err.textContent = msg; err.hidden = false; [nome, whats, alunos].forEach((x) => x.removeAttribute("aria-invalid")); if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
+  whats.addEventListener("input", () => { whats.value = maskPhone(whats.value); });
+  alunos.addEventListener("input", () => {
+    alunos.value = digits(alunos.value).slice(0, 4);
+    const n = Number(alunos.value);
+    if (!alunos.value) { hint.textContent = "Projeto social gratuito não paga. Para academias, indicamos o plano pelo número de alunos."; return; }
+    const p = PLANS.find((x) => n <= x[0]);
+    hint.innerHTML = "Com " + n + " " + (n === 1 ? "aluno" : "alunos") + ", o plano para academia é a <b>" + p[1] + "</b> (" + p[2] + "/mês). Projeto social gratuito não paga.";
+  });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const n = nome.value.trim().replace(/\s+/g, " "), w = digits(whats.value), a = digits(alunos.value);
+    if (n.length < 5 || !n.includes(" ")) return showErr("Digite seu nome completo, com sobrenome.", nome);
+    if (w.length < 10 || w.length > 11) return showErr("Digite seu WhatsApp com DDD. Ex.: (96) 99999-9999", whats);
+    if (!a) return showErr("Digite quantos alunos você tem. Se está começando, coloque 0.", alunos);
+    const done = () => { form.hidden = true; $("lf_okname").textContent = n.split(" ")[0]; $("lf_okphone").textContent = maskPhone(w); $("lf_ok").hidden = false; };
+    if ($("lf_site").value || Date.now() - opened < 2500) { done(); return; } /* robô: finge que deu certo e não envia */
+    send.disabled = true; send.firstChild.textContent = "Enviando…";
+    try {
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_name: n, p_phone: w, p_students: Number(a), p_source: location.hostname || "site" }) });
+      if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.message || ""); }
+      done();
+    } catch (x) {
+      showErr(/nome|WhatsApp|alunos|envios/i.test(x.message || "") ? x.message : "Não foi possível enviar agora. Confira a internet e tente de novo.");
+    } finally { send.disabled = false; send.firstChild.textContent = "Quero uma demonstração"; }
+  });
+})();
+</script>
 
 </body>
 </html>
