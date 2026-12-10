@@ -1,8 +1,26 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.isac81180036.dojosocial",
-        "sha256_cert_fingerprints": ["88:7A:58:82:D0:E6:1F:B5:43:00:84:9C:0E:42:6A:1F:59:0C:01:8E:B4:53:78:B8:A6:E6:20:60:A5:91:7D:B6"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.dojofacil.app",
+      "sha256_cert_fingerprints": [
+        "A4:08:91:73:FC:A3:12:D1:4A:D8:48:05:E5:AD:29:88:E4:30:E9:E4:B1:FB:39:EA:2C:4C:82:E9:E4:B5:47:28"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.isac81180036.dojosocial",
+      "sha256_cert_fingerprints": [
+        "88:7A:58:82:D0:E6:1F:B5:43:00:84:9C:0E:42:6A:1F:59:0C:01:8E:B4:53:78:B8:A6:E6:20:60:A5:91:7D:B6"
+      ]
+    }
+  }
+]
