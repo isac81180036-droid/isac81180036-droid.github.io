@@ -301,6 +301,11 @@
   .tiers { display: grid; gap: 2px; }
   .tier { display: flex; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--inverse-2); }
   .tier:last-child { border-bottom: 0; }
+  a.tier { color: inherit; text-decoration: none; border-radius: 6px; }
+  a.tier:hover .tn b, a.tier:focus-visible .tn b { text-decoration: underline; text-underline-offset: 3px; }
+  a.tier:focus-visible { outline: 2px solid var(--lilac); outline-offset: 4px; }
+  .tgo { width: 18px; height: 18px; fill: var(--lilac); flex: none; }
+  @media (max-width: 560px) { .tgo { display: none; } }
   .tb { width: 42px; height: 13px; border-radius: 3px; position: relative; flex: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
   .tb i { position: absolute; right: 5px; top: 0; bottom: 0; width: 11px; background: #0A0A0A; }
   .tb.preta i { background: #C8102E; }
@@ -435,7 +440,7 @@
             <small class="hp-pre">A partir de</small>
             <p class="hp-line"><b>R$ 29,90</b><small>/mês</small></p>
           </div>
-          <a class="btn btn-ink" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Criar minha conta<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ink" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Assinar agora<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="trust">
           <span><svg aria-hidden="true"><use href="#i-wifi"/></svg>Funciona sem internet</span>
@@ -657,20 +662,20 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Estudos e campeonatos</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Financeiro: mensalidades, planos e caixa</li>
         </ul>
-        <a class="btn btn-ink" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Criar minha conta<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ink" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Assinar agora<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="plan plan-dark">
         <span class="tag">Planos por número de alunos</span>
-        <p class="tiers-lead">O plano acompanha o tamanho da turma. Cresceu, muda de faixa.</p>
-        <div class="tiers" role="table" aria-label="Planos por número de alunos ativos">
-          <div class="tier" role="row"><span class="tb" style="background:#F4F4F5"><i></i></span><span class="tn" role="cell"><b>Faixa Branca</b><small>até 30 alunos</small></span><span class="tp" role="cell"><b>R$ 29,90</b><small>/mês</small></span></div>
-          <div class="tier" role="row"><span class="tb" style="background:#1E40AF"><i></i></span><span class="tn" role="cell"><b>Faixa Azul</b><small>até 60 alunos</small></span><span class="tp" role="cell"><b>R$ 49,90</b><small>/mês</small></span></div>
-          <div class="tier" role="row"><span class="tb" style="background:#6B21A8"><i></i></span><span class="tn" role="cell"><b>Faixa Roxa</b><small>até 120 alunos</small></span><span class="tp" role="cell"><b>R$ 79,90</b><small>/mês</small></span></div>
-          <div class="tier" role="row"><span class="tb" style="background:#7C2D12"><i></i></span><span class="tn" role="cell"><b>Faixa Marrom</b><small>até 250 alunos</small></span><span class="tp" role="cell"><b>R$ 119,90</b><small>/mês</small></span></div>
-          <div class="tier" role="row"><span class="tb preta" style="background:#0A0A0A"><i></i></span><span class="tn" role="cell"><b>Faixa Preta</b><small>alunos ilimitados</small></span><span class="tp" role="cell"><b>R$ 179,90</b><small>/mês</small></span></div>
+        <p class="tiers-lead">O plano acompanha o tamanho da turma. Cresceu, muda de faixa. Toque no seu plano para assinar.</p>
+        <div class="tiers">
+          <a class="tier" href="https://www.dojofacil.com.br/dojo-social/?criar=academia&amp;plano=branca" aria-label="Assinar a Faixa Branca: até 30 alunos, R$ 29,90 por mês"><span class="tb" style="background:#F4F4F5"><i></i></span><span class="tn"><b>Faixa Branca</b><small>até 30 alunos</small></span><span class="tp"><b>R$ 29,90</b><small>/mês</small></span><svg class="tgo" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="tier" href="https://www.dojofacil.com.br/dojo-social/?criar=academia&amp;plano=azul" aria-label="Assinar a Faixa Azul: até 60 alunos, R$ 49,90 por mês"><span class="tb" style="background:#1E40AF"><i></i></span><span class="tn"><b>Faixa Azul</b><small>até 60 alunos</small></span><span class="tp"><b>R$ 49,90</b><small>/mês</small></span><svg class="tgo" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="tier" href="https://www.dojofacil.com.br/dojo-social/?criar=academia&amp;plano=roxa" aria-label="Assinar a Faixa Roxa: até 120 alunos, R$ 79,90 por mês"><span class="tb" style="background:#6B21A8"><i></i></span><span class="tn"><b>Faixa Roxa</b><small>até 120 alunos</small></span><span class="tp"><b>R$ 79,90</b><small>/mês</small></span><svg class="tgo" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="tier" href="https://www.dojofacil.com.br/dojo-social/?criar=academia&amp;plano=marrom" aria-label="Assinar a Faixa Marrom: até 250 alunos, R$ 119,90 por mês"><span class="tb" style="background:#7C2D12"><i></i></span><span class="tn"><b>Faixa Marrom</b><small>até 250 alunos</small></span><span class="tp"><b>R$ 119,90</b><small>/mês</small></span><svg class="tgo" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="tier" href="https://www.dojofacil.com.br/dojo-social/?criar=academia&amp;plano=preta" aria-label="Assinar a Faixa Preta: alunos ilimitados, R$ 179,90 por mês"><span class="tb preta" style="background:#0A0A0A"><i></i></span><span class="tn"><b>Faixa Preta</b><small>alunos ilimitados</small></span><span class="tp"><b>R$ 179,90</b><small>/mês</small></span><svg class="tgo" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <p class="plan-mail"><b>Valores promocionais, por tempo limitado.</b> Todos os recursos, com o Financeiro completo. Você assina pelo próprio app e paga por Pix, boleto ou cartão.</p>
-        <a class="btn btn-lilac" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Criar minha conta<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-lilac" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Assinar agora<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
     <div class="plan-shots">
@@ -691,8 +696,8 @@
     <div class="lead-box">
       <div class="lead-copy">
         <span class="eyebrow">Comece agora</span>
-        <h2 class="h2" id="t-comecar">Crie sua conta e comece a usar hoje.</h2>
-        <p class="lead">Você mesmo cadastra a academia pelo app, em poucos minutos. Não precisa preencher formulário nem esperar alguém chamar.</p>
+        <h2 class="h2" id="t-comecar">Assine e comece a usar hoje.</h2>
+        <p class="lead">Numa tela só você escolhe o plano, cria sua conta e paga. Não precisa esperar alguém chamar.</p>
         <ul class="checklist">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Sem instalação: abre no celular ou no computador.</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pagamento por Pix, boleto ou cartão, direto no app.</span></li>
@@ -702,11 +707,11 @@
       <div class="lead-card start-card">
         <span class="promo promo-soft">Preço promocional · termina em breve</span>
         <ol class="start-steps">
-          <li><b>Crie sua conta</b><span>Nome da academia, seu e-mail e uma senha.</span></li>
           <li><b>Escolha o plano</b><span>A partir de R$ 29,90/mês, pelo número de alunos.</span></li>
+          <li><b>Crie sua conta</b><span>Nome da academia, seu e-mail e uma senha.</span></li>
           <li><b>Pague e comece</b><span>O app é liberado assim que o pagamento é confirmado.</span></li>
         </ol>
-        <a class="btn btn-ink start-go" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Criar minha conta<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ink start-go" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Assinar agora<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <p class="start-legal">Já tem conta? <a href="https://www.dojofacil.com.br/dojo-social/">Entrar no app</a>. Veja a <a href="https://www.dojofacil.com.br/dojo-social/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
       </div>
     </div>
@@ -722,7 +727,7 @@
     <div class="faq">
       <details open><summary>Precisa de internet no tatame?</summary><p>Não. O app abre sem internet e guarda a chamada e os FO no aparelho. Quando a conexão volta, tudo é enviado sozinho.</p></details>
       <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Dojo Fácil abre no navegador do celular ou do computador. No celular, você pode colocá-lo na tela inicial e usar como um app. A versão para Android chega em breve à Google Play.</p></details>
-      <details><summary>Como eu começo?</summary><p>Toque em Criar minha conta, cadastre a sua academia e escolha o plano. A primeira mensalidade é paga no próprio app, por Pix, boleto ou cartão, e o app é liberado assim que o pagamento é confirmado.</p></details>
+      <details><summary>Como eu começo?</summary><p>Toque em Assinar agora, escolha o plano e crie sua conta. A primeira mensalidade é paga na mesma hora, por Pix, boleto ou cartão, e o app é liberado assim que o pagamento é confirmado.</p></details>
       <details><summary>Quanto custa?</summary><p>O valor depende do número de alunos ativos: de R$ 29,90 por mês (até 30 alunos) a R$ 179,90 por mês (alunos ilimitados). Esses são preços promocionais, por tempo limitado.</p></details>
       <details><summary>E se a minha turma crescer?</summary><p>O app mostra quantos alunos ativos você tem e indica a faixa certa. Quando a turma passa do limite, é só mudar de faixa.</p></details>
       <details><summary>Serve para a minha academia?</summary><p>Sim. O Dojo Fácil é feito para academias: além de chamada, graduação e mural, você tem o Financeiro com mensalidades, planos, cobrança pelo WhatsApp e caixa.</p></details>
@@ -738,8 +743,8 @@
   <div class="wrap">
     <svg class="mk" aria-hidden="true"><use href="#mk"/></svg>
     <h2 id="t-fim">Oss! Seu tatame merece.</h2>
-    <p>Crie sua conta agora e faça a primeira chamada ainda hoje. Preço promocional, por tempo limitado.</p>
-    <a class="btn btn-lilac" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Criar minha conta<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p>Assine agora e faça a primeira chamada ainda hoje. Preço promocional, por tempo limitado.</p>
+    <a class="btn btn-lilac" href="https://www.dojofacil.com.br/dojo-social/?criar=academia">Assinar agora<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 <footer>
@@ -753,6 +758,37 @@
     </nav>
   </div>
 </footer>
+
+<script>
+/* Visitas: avisa o Dojo Fácil que a página foi aberta. Guarda só um código aleatório deste navegador
+   (não é nome, e-mail nem IP), de onde a pessoa veio e o tipo de aparelho. Respeita o "Não rastrear" do navegador. */
+(function () {
+  try {
+    var n = navigator, L = localStorage, ua = n.userAgent || "";
+    if (n.doNotTrack === "1" || window.doNotTrack === "1" || n.globalPrivacyControl || n.webdriver) return;
+    if (/bot|crawl|spider|headless|lighthouse|preview|prerender/i.test(ua)) return;
+    if (L.getItem("df_vid_off")) return; /* aparelho do administrador */
+    var v = L.getItem("df_vid") || "";
+    if (!/^[a-z0-9]{16}$/.test(v)) { v = ""; var a = new Uint8Array(16); crypto.getRandomValues(a); for (var i = 0; i < 16; i++) v += "abcdefghijklmnopqrstuvwxyz0123456789".charAt(a[i] % 36); L.setItem("df_vid", v); }
+    var q = new URLSearchParams(location.search), ref = "", me = location.hostname.replace(/^www\./, "");
+    try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+    if (ref === me) ref = "";
+    var src = q.get("utm_source") || (q.get("fbclid") ? "facebook" : q.get("gclid") ? "google" : "");
+    var w = Math.min(screen.width, screen.height);
+    var dev = /iPad|Tablet/i.test(ua) || (!/Mobi/i.test(ua) && n.maxTouchPoints > 1 && w >= 600) ? "tablet" : /Mobi|Android|iPhone/i.test(ua) ? "celular" : "computador";
+    var send = function (kind, plan) {
+      fetch("https://phpxdvphacfrkclqyazj.supabase.co/rest/v1/rpc/site_visit", { method: "POST", keepalive: true,
+        headers: { apikey: "sb_publishable_97DblFFMvEUrTruWpBT3PQ_4_BiWKnf", "Content-Type": "application/json" },
+        body: JSON.stringify({ p_visitor: v, p_kind: kind, p_plan: plan || null, p_ref: ref || null, p_src: src || null, p_device: dev }) }).catch(function () {});
+    };
+    send("visita");
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest && e.target.closest('a[href*="criar=academia"]'); if (!el) return;
+      var m = /plano=([a-z]+)/.exec(el.getAttribute("href") || ""); send("clique", m && m[1]);
+    });
+  } catch (e) {}
+})();
+</script>
 
 </body>
 </html>
