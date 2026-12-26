@@ -339,6 +339,24 @@
   .lead-box .checklist li { color: var(--on-lilac); }
   .lead-box .checklist svg { fill: var(--on-lilac); }
   .lead-card { background: var(--surface); color: var(--ink); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 30px); box-shadow: var(--shadow); }
+  #leadForm { display: grid; gap: 14px; }
+  .lf { display: grid; gap: 6px; }
+  .lf label { font-weight: 700; font-size: 15px; color: var(--ink-2); }
+  .lf input { height: 54px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); padding: 0 16px; font: 500 17px var(--text); width: 100%; }
+  .lf input:focus { outline: none; border-color: var(--ink); }
+  .lf input[aria-invalid="true"] { border-color: var(--abs); }
+  .lf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lf-hint { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .lf-hint b { color: var(--ink); }
+  .lf-err { background: var(--abs-soft); color: var(--abs); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+  .lf-send { width: 100%; }
+  .lf-send[disabled] { opacity: .6; cursor: wait; }
+  .lf-legal { font-size: 12.5px; color: var(--muted); line-height: 1.45; text-align: center; }
+  .lf-ok { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 12px 0; }
+  .lf-ok-ic { width: 64px; height: 64px; border-radius: 50%; background: var(--pos-soft); color: var(--pos); display: grid; place-items: center; }
+  .lf-ok-ic svg { width: 34px; height: 34px; fill: currentColor; }
+  .lf-ok h3 { font-size: 28px; letter-spacing: -.03em; }
+  .lf-ok p { color: var(--ink-2); max-width: 36ch; }
   .start-card { display: grid; gap: 18px; }
   .start-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: st; }
   .start-steps li { counter-increment: st; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; }
@@ -714,6 +732,40 @@
   </div>
 </section>
 
+<section class="band" id="contato" aria-labelledby="t-contato" style="padding-top:0">
+  <div class="wrap">
+    <div class="lead-box">
+      <div class="lead-copy">
+        <span class="eyebrow">Fale com a gente</span>
+        <h2 class="h2" id="t-contato">Prefere conversar antes?</h2>
+        <p class="lead">Deixe seu contato. A gente chama você no WhatsApp, mostra o app funcionando e ajuda a montar a sua academia.</p>
+        <ul class="checklist">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Demonstração pelo WhatsApp, sem compromisso.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Ajuda para cadastrar a turma e a equipe.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Indicação do plano certo para o tamanho da sua turma.</span></li>
+        </ul>
+      </div>
+      <div class="lead-card">
+        <form id="leadForm" novalidate>
+          <div class="lf"><label for="lf_nome">Nome completo</label><input id="lf_nome" name="nome" autocomplete="name" placeholder="Seu nome e sobrenome" maxlength="80" required></div>
+          <div class="lf"><label for="lf_whats">WhatsApp com DDD</label><input id="lf_whats" name="whats" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(96) 99999-9999" maxlength="16" required></div>
+          <div class="lf"><label for="lf_alunos">Quantos alunos você tem?</label><input id="lf_alunos" name="alunos" inputmode="numeric" placeholder="Ex.: 40" maxlength="4" required></div>
+          <div class="lf-hp" aria-hidden="true"><label for="lf_site">Não preencha</label><input id="lf_site" name="site" tabindex="-1" autocomplete="off"></div>
+          <p class="lf-hint" id="lf_hint" aria-live="polite">Indicamos o plano pelo número de alunos ativos.</p>
+          <p class="lf-err" id="lf_err" role="alert" hidden></p>
+          <button class="btn btn-lilac lf-send" type="submit">Quero conversar pelo WhatsApp<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="lf-legal">Ao enviar, você aceita receber uma mensagem nossa no WhatsApp. Seus dados servem só para esse contato. Veja a <a href="https://www.dojofacil.com.br/dojo-social/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+        </form>
+        <div class="lf-ok" id="lf_ok" hidden>
+          <span class="lf-ok-ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h3>Recebemos, <span id="lf_okname"></span>!</h3>
+          <p>Vamos chamar você no WhatsApp <b id="lf_okphone"></b> para mostrar o Dojo Fácil. Oss!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="perguntas" aria-labelledby="t-faq" style="padding-top:0">
   <div class="wrap">
     <div class="head center">
@@ -756,6 +808,46 @@
 </footer>
 
 <script>
+/* Formulário de contato: envia para o Supabase (função lead_submit, que só grava). */
+(function () {
+  const ENDPOINT = "https://phpxdvphacfrkclqyazj.supabase.co/rest/v1/rpc/lead_submit";
+  const KEY = "sb_publishable_97DblFFMvEUrTruWpBT3PQ_4_BiWKnf";
+  const PLANS = [[30, "Faixa Branca", "R$ 29,90"], [60, "Faixa Azul", "R$ 49,90"], [120, "Faixa Roxa", "R$ 79,90"], [250, "Faixa Marrom", "R$ 119,90"], [Infinity, "Faixa Preta", "R$ 179,90"]];
+  const form = document.getElementById("leadForm");
+  if (!form) return;
+  const $ = (id) => document.getElementById(id);
+  const nome = $("lf_nome"), whats = $("lf_whats"), alunos = $("lf_alunos"), hint = $("lf_hint"), err = $("lf_err"), send = form.querySelector(".lf-send");
+  const opened = Date.now();
+  const digits = (v) => String(v || "").replace(/\D/g, "");
+  const maskPhone = (v) => { let d = digits(v); if (d.startsWith("55") && d.length > 11) d = d.slice(2); d = d.slice(0, 11); if (d.length <= 2) return d ? "(" + d : ""; if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2); if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6); return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7); };
+  const showErr = (msg, el) => { err.textContent = msg; err.hidden = false; [nome, whats, alunos].forEach((x) => x.removeAttribute("aria-invalid")); if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
+  whats.addEventListener("input", () => { whats.value = maskPhone(whats.value); });
+  alunos.addEventListener("input", () => {
+    alunos.value = digits(alunos.value).slice(0, 4);
+    const n = Number(alunos.value);
+    if (!alunos.value) { hint.textContent = "Indicamos o plano pelo número de alunos ativos."; return; }
+    const p = PLANS.find((x) => n <= x[0]);
+    hint.innerHTML = "Com " + n + " " + (n === 1 ? "aluno" : "alunos") + ", o plano para academia é a <b>" + p[1] + "</b> (" + p[2] + "/mês).";
+  });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const n = nome.value.trim().replace(/\s+/g, " "), w = digits(whats.value), a = digits(alunos.value);
+    if (n.length < 5 || !n.includes(" ")) return showErr("Digite seu nome completo, com sobrenome.", nome);
+    if (w.length < 10 || w.length > 11) return showErr("Digite seu WhatsApp com DDD. Ex.: (96) 99999-9999", whats);
+    if (!a) return showErr("Digite quantos alunos você tem. Se está começando, coloque 0.", alunos);
+    const done = () => { form.hidden = true; $("lf_okname").textContent = n.split(" ")[0]; $("lf_okphone").textContent = maskPhone(w); $("lf_ok").hidden = false; };
+    if ($("lf_site").value || Date.now() - opened < 2500) { done(); return; } /* robô: finge que deu certo e não envia */
+    send.disabled = true; send.firstChild.textContent = "Enviando…";
+    try {
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_name: n, p_phone: w, p_students: Number(a), p_source: location.hostname || "site" }) });
+      if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.message || ""); }
+      done();
+    } catch (x) {
+      showErr(/nome|WhatsApp|alunos|envios/i.test(x.message || "") ? x.message : "Não foi possível enviar agora. Confira a internet e tente de novo.");
+    } finally { send.disabled = false; send.firstChild.textContent = "Quero conversar pelo WhatsApp"; }
+  });
+})();
 /* Visitas: avisa o Dojo Fácil que a página foi aberta. Guarda só um código aleatório deste navegador
    (não é nome, e-mail nem IP), de onde a pessoa veio e o tipo de aparelho. Respeita o "Não rastrear" do navegador. */
 (function () {
